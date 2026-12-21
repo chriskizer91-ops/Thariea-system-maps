@@ -1,8 +1,9 @@
 # 4. Turning map pictures into a playable .html land
 
-The playable files are **not stored in this repo**. Each one is about 36.5 MB, and they can be rebuilt in a
-few minutes from the pictures here plus the Tidemark engine file (`Aethermoor-Tidemark.html`, which lives with
-the Aethermoor project).
+The finished playable files are in [`playable/`](../playable), one .html per land, 36 to 48 MB each.
+`playable/Aethermoor-Tidemark.html` is also the **engine file** that every new land is built from.
+
+To play one on a phone: open the file's page on GitHub, tap the download button, then open the .html in Chrome.
 
 ## The steps
 
@@ -24,7 +25,7 @@ python3 tools/tidal.py lands/land-6/land6-terrain-height.png lands/land-6/land6-
 python3 tools/preview.py lands/land-6/land6-terrain-height.png lands/land-6/land6-terrain-kinds.png lands/land-6/preview.png
 
 # 5. Build the playable file from Tidemark
-python3 tools/build.py Aethermoor-Tidemark.html lands/land-6/land6-terrain-height.png lands/land-6/land6-terrain-kinds.png Thariea-Land-6.html "Thariea · Land 6" "Thariea"
+python3 tools/build.py playable/Aethermoor-Tidemark.html lands/land-6/land6-terrain-height.png lands/land-6/land6-terrain-kinds.png Thariea-Land-6.html "Thariea · Land 6" "Thariea"
 
 # 6. (optional) put the salt layer in it
 python3 tools/addsalt.py Thariea-Land-6.html lands/land-6/engine-salt.png
@@ -59,12 +60,15 @@ The spot list keeps Aethermoor's camera positions. On each new land, "The high f
 - `AETHER.falls.count` is the number of waterfalls. `AETHER.coast14.tidal` marks tidal squares.
 - The headless test browser can't measure frame rate. Only a real phone can.
 
-## Built files delivered so far (in chat, Dec 21 2026)
+## The playable files (Dec 21, 2026)
 
-| Land | File | Waterfalls | Notes |
-|---|---|---:|---|
-| 1 | Thariea-New-Continent-Tidemark.html | 90 | river mouths not tidal yet |
-| 2 | Thariea-Continent-2-Tidemark.html | 78 | river mouths not tidal yet |
-| 3 | Thariea-Continent-3-Tidemark.html | 72 | river mouths not tidal yet |
-| 4 | Thariea-Continent-4-Tidemark.html | 45 | river mouths not tidal yet |
-| 5 | Thariea-Continent-5-Tidemark.html | 78 | tidal marsh from salt map, salt layer built in |
+| Land | File in `playable/` | Name it had in chat | Waterfalls | Notes |
+|---|---|---|---:|---|
+| Aethermoor | Aethermoor-Tidemark.html | same | 32 | the original continent, with its towns and both ages |
+| 1 | Thariea-Land-1-Tidemark.html | Thariea-New-Continent-Tidemark.html | 90 | river mouths not tidal yet; corner still says Aethermoor |
+| 2 | Thariea-Land-2-Tidemark.html | Thariea-Continent-2-Tidemark.html | 78 | river mouths not tidal yet |
+| 3 | Thariea-Land-3-Tidemark.html | Thariea-Continent-3-Tidemark.html | 72 | river mouths not tidal yet |
+| 4 | Thariea-Land-4-Tidemark.html | Thariea-Continent-4-Tidemark.html | 45 | river mouths not tidal yet |
+| 5 | Thariea-Land-5-Tidemark.html | Thariea-Continent-5-Tidemark.html | 78 | tidal marsh from salt map, salt layer built in |
+
+GitHub refuses any single file over 100 MB, so keep each playable file under that.

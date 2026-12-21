@@ -16,6 +16,9 @@ needed to make more.
 | [Land 4](lands/land-4) | Gemini | 646 km² | branching ranges, a river delta into an inland bay | [preview](lands/land-4/preview.png) |
 | [Land 5](lands/land-5) | GPT 6.3 Astra | 848 km² | brackish marshland with tidal channels, plus a salt map | [preview](lands/land-5/preview.png) |
 
+**To play a land,** get its .html from [`playable/`](playable): open it on GitHub, tap the download button, then
+open the file in Chrome. `playable/Aethermoor-Tidemark.html` is also the engine every new land is built from.
+
 Each land folder has:
 
 - `source-*.png`: the pictures the image AI made.
@@ -23,6 +26,9 @@ Each land folder has:
 - `preview.png`: the engine map in colour.
 - `proof*.png`: screenshots from the built game.
 - `stats.json` and `conversion-report.json`: the numbers.
+
+Aethermoor's `engine-height.png` is the one inside Tidemark, with low shores and marshes. The earlier heights, with
+higher marsh and coasts, are kept as `engine-height-before-low-shores.png`.
 
 ## The guides
 
