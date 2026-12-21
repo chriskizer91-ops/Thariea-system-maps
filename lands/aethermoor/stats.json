@@ -1,0 +1,24 @@
+{
+ "land_km2": 906,
+ "land_pct": 64.0,
+ "islands": 166,
+ "biggest_island_km2": 775,
+ "highest_m": 2720,
+ "deepest_m": -306,
+ "lakes": 46,
+ "kinds_pct": {
+  "sea": 36.0,
+  "river": 2.1,
+  "lake": 0.6,
+  "pine forest": 17.1,
+  "leafy forest": 11.1,
+  "grass": 6.3,
+  "farm": 1.6,
+  "fen": 3.2,
+  "sand": 0.2,
+  "desert": 6.0,
+  "mesa": 4.8,
+  "rock": 8.8,
+  "snow": 2.2
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "height_mode": "I;16",
+ "specks_cleaned": 0,
+ "river_cells_added": 0,
+ "off_key_pixels": 0.0,
+ "land_pct": 59.9,
+ "raised_cells": 29613,
+ "land_cells": 530276,
+ "rivers": 11,
+ "rivers_reaching_sea_or_lake": 11,
+ "lakes": 3,
+ "min_m": -300,
+ "max_m": 2672,
+ "decode_err_m": 0.5,
+ "kinds_pct_of_map": {
+  "sea": 40.1,
+  "river": 5.6,
+  "lake": 0.6,
+  "pine forest": 9.0,
+  "leafy forest": 8.5,
+  "grass": 4.8,
+  "farm": 1.5,
+  "fen": 12.1,
+  "sand": 0.8,
+  "desert": 4.2,
+  "mesa": 3.0,
+  "rock": 8.2,
+  "snow": 1.6
+ }
+}
