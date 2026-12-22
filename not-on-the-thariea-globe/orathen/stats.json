@@ -1,0 +1,34 @@
+{
+ "lakes": 8,
+ "raised_cells": 123866,
+ "tidal_cells": 6451,
+ "rivers": 25,
+ "rivers_reaching_sea_or_lake": 25,
+ "land_km2": 6488,
+ "land_pct": 50.9,
+ "highest_m": 2676.62255859375,
+ "deepest_m": -300.0,
+ "kinds_pct": {
+  "sea": 49.1,
+  "river": 0.8,
+  "lake": 1.0,
+  "pine forest": 11.2,
+  "leafy forest": 15.6,
+  "grass": 6.7,
+  "farm": 1.5,
+  "fen": 2.4,
+  "sand": 1.1,
+  "desert": 3.4,
+  "mesa": 1.0,
+  "rock": 5.1,
+  "snow": 1.2
+ },
+ "islands": 235,
+ "fen_box_m": [
+  15120,
+  95840,
+  39520,
+  89120
+ ],
+ "shape": "3456 x 2304 squares of 40 m = 138.24 x 92.16 km"
+}

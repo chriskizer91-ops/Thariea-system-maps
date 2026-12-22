@@ -30,6 +30,11 @@ Each land folder has:
 Aethermoor's `engine-height.png` is the one inside Tidemark, with low shores and marshes. The earlier heights, with
 higher marsh and coasts, are kept as `engine-height-before-low-shores.png`.
 
+## Not part of Thariea
+
+[`not-on-the-thariea-globe/`](not-on-the-thariea-globe) holds things that share the engine but are **not** lands of Thariea:
+Orathen (a separate land) and some pine wood engine pieces. Leave them off the globe.
+
 ## The guides
 
 1. [The engine's map rules](docs/1-engine-map-rules.md): sizes, the 13 kinds, how heights are stored, and what

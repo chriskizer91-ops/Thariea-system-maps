@@ -1,0 +1,22 @@
+{
+ "w": 3456,
+ "h": 2304,
+ "fen": [
+  58440,
+  86040,
+  68440,
+  89120
+ ],
+ "name": "Orathen",
+ "world": "A land of its own",
+ "size": "138 \u00d7 92 km",
+ "spots": "orathen-spots.js",
+ "dive": [
+  61660,
+  38800,
+  60,
+  -0.3,
+  -0.4
+ ],
+ "snowline_z": 34000
+}
