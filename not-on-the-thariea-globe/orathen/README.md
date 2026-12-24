@@ -4,7 +4,10 @@ A separate land that borrows the Tidemark engine. It is not on the Thariea globe
 
 ![Orathen](preview.png)
 
-**To play it:** open [`playable/Orathen-Tidemark.html`](playable/Orathen-Tidemark.html) on GitHub, tap download, then open it in Chrome.
+**To play it:** open [`playable/Orathen-Living-Lands.html`](playable/Orathen-Living-Lands.html) on GitHub, tap download, then open it in Chrome.
+This is the newest version, with detailed plants, creatures and 27 scenes. How it is made: [`living-lands/`](living-lands).
+
+The bare land without them is [`playable/Orathen-Tidemark.html`](playable/Orathen-Tidemark.html).
 
 - **Size:** 138 x 92 km, 6,488 km² of land (Aethermoor is 46 x 31 km, 906 km²).
 - **Shape:** the original was a 138 x 61 km box. The top and bottom were pulled out and the corners tucked in. Small
@@ -18,7 +21,8 @@ A separate land that borrows the Tidemark engine. It is not on the Thariea globe
 | `engine-height.png`, `engine-kinds.png` | what the engine reads, 3456 x 2304 squares of 40 m |
 | `preview.png`, `proof-views.jpg` | the map in colour, and screenshots from the built file |
 | `stats.json` | the numbers |
-| `tools/rebuild.sh` | remakes everything here from `source/` |
+| `tools/rebuild.sh` | remakes the bare land from `source/` |
+| `living-lands/` | the planter, Astra's region kits, the briefs, and `build.sh`, which plants them on the bare land |
 
 ## The wide-map builder
 

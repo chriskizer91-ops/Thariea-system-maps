@@ -27,6 +27,8 @@ rep("t.x<46080&&t.z<30720",f"t.x<{W}&&t.z<{D}")
 rep("min(46080/size-1",f"min({W}/size-1"); rep("min(30720/size-1",f"min({D}/size-1")
 rep("min(6143,tz+span)",f"min({D//5-1},tz+span)"); rep("min(9215,tx+span)",f"min({W//5-1},tx+span)"); rep("X+Z*9216",f"X+Z*{W//5}")
 rx(r"\*144\)",f"*{w//8})",6)
+rep("j<=min(307,floor((p.z+span)/100))",f"j<=min({D//100},floor((p.z+span)/100))"); rep("i<=min(460,floor((p.x+span)/100))",f"i<=min({W//100},floor((p.x+span)/100))"); rep("const id=i+j*512;\n","const id=i+j*4096;\n")  # the mid-distance forest, in 100 m blocks
+rep("if(x<0||z<0||x>=480||z>=320)continue;",f"if(x<0||z<0||x>={W//96}||z>={D//96})continue;"); rep("const key=z*480+x;let e=pages.get(key);",f"const key=z*{W//96}+x;let e=pages.get(key);")  # small life along the water, in 96 m pages
 # --- the outermost ground ring: one more step (640 m), so a big land costs few extra triangles
 a=s.index("function clipmap(T,A){"); b=s.index("function streamer(T,A,parts){"); g=s[a:b]
 assert g.count("320*2**(j-21)")==1

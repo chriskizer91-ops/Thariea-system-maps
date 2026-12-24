@@ -1,0 +1,72 @@
+ function paint(){
+  const c=document.createElement('canvas'),S=256;c.width=c.height=S*8;
+  const g=c.getContext('2d',{willReadFrequently:true}),r=A.rng(73192);g.scale(2,2);
+  function mark(x,y,a,b,angle,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,a,b,angle,0,TAU);g.fill()}
+  function line(x,y,u,v,w,color){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+  function tone(l,t=1){return 'rgb('+floor(l*t)+','+floor(l)+','+floor(l*(.82+.18*r()))+')'}
+  function cell(i,fn){g.save();g.translate(i%4*S,floor(i/4)*S);g.beginPath();g.rect(0,0,S,S);g.clip();fn();g.restore()}
+  function tuft(x,y,w,h,level,num,slim=1){
+   for(let j=0;j<num;j++){
+    let a=r()*TAU,d=sqrt(r()),v=y+h*d*sin(a),u=x+w*d*cos(a);
+    let size=(.033+r()*.105)*w*(num<80?2.6:.95);
+    mark(u,v,size,size*(.29+.37*r())*slim,a+r()-.5,tone(min(254,max(54,level+62*r()-36*d-30*d*sin(a))),.82+.22*r()));
+   }
+  }
+  // Leafy crowns: layered pointed leaves with a lit rib and a shadow beneath, in place of soft ovals.
+  function foliageLeaf(x,y,len,wide,angle,l,t){
+   const ink=(k,a=1)=>{const v=max(0,min(255,l*k));return 'rgba('+floor(min(255,v*t))+','+floor(v)+','+floor(v*.86)+','+a+')'};
+   g.save();g.translate(x,y);g.rotate(angle);
+   const shape=(o,f)=>{g.beginPath();g.moveTo(o,o);g.quadraticCurveTo(len*.30+o,-wide*f+o,len+o,o);g.quadraticCurveTo(len*.36+o,wide*f+o,o,o);g.fill()};
+   g.fillStyle=ink(.47,.8);shape(1.1,1.06);
+   g.fillStyle=ink(.86);shape(0,1);
+   g.fillStyle=ink(1.17);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(len*.30,-wide,len,0);g.closePath();g.fill();
+   g.strokeStyle=ink(1.42,.8);g.lineWidth=.55;g.beginPath();g.moveTo(0,0);g.lineTo(len*.9,0);g.stroke();
+   g.restore()
+  }
+  function leafMass(clumps,spreadX,size,slim,shape){
+   // Back to front: dark inner leaves first, then clumps that catch the light on top.
+   for(let j=0;j<clumps;j++){
+    const f=j/clumps,[cx,cy]=shape(f),rad=(17+13*r())*(1.1-.22*f),n=30;
+    for(let i=0;i<n;i++){
+     const k=i/n,a=r()*TAU,d=sqrt(r())*(1.12-.42*k)*rad,x=cx+d*cos(a)*spreadX,y=cy+d*sin(a)*.86;
+     const lift=-sin(a)*d/rad,out=Math.atan2(y-cy+3,x-cx)+1.5*(r()-.5);
+     // Each clump is a small dome: bright crest, deep underside.
+     const l=min(255,max(22,122+52*(f-.5)+62*(k-.5)+112*lift+30*(r()-.5)+30));
+     foliageLeaf(x,y,size*(.72+.62*r()),size*slim*(.8+.4*r()),out,l,.84+.2*r())
+    }
+   }
+  }
+  // Oak, blossom spray and a single veined leaf.
+  cell(1,()=>leafMass(27,1.15,19,.38,f=>{const a=r()*TAU,d=88*sqrt(r())*(1.08-.2*f);return [127+d*cos(a),130+d*sin(a)-6*f]}));
+  cell(3,()=>{for(let i=0;i<70;i++){let a=r()*TAU,d=sqrt(r())*91;tuft(127+cos(a)*d,128+sin(a)*d,12+r()*25,18+r()*16,127+r()*118,102)}});
+  cell(5,()=>{
+   let gradient=g.createLinearGradient(0,0,256,0);
+   gradient.addColorStop(0,'#dbd7ac');gradient.addColorStop(.49,'#a99a80');gradient.addColorStop(.51,'#f8f6d4');gradient.addColorStop(1,'#c4c39a');
+   g.fillStyle=gradient;g.fillRect(0,0,256,256);line(128,3,128,253,4,'#fff8cd');
+   for(let j=0;j<10;j++)for(let s of [-1,1])line(128,45+j*21,128+s*127,j*21-24,1.5,'#eee7bb');
+  });
+  cell(6,()=>{g.fillStyle='#fff';g.fillRect(0,0,S,S)});
+  cell(7,()=>{
+    const grad=g.createLinearGradient(0,0,0,256);
+    grad.addColorStop(0,'#ffe8ff');grad.addColorStop(.28,'#ffd6ed');
+    grad.addColorStop(.64,'#ffa591');grad.addColorStop(.86,'#ce522e');grad.addColorStop(1,'#ffd142');
+    g.fillStyle=grad;g.fillRect(0,0,S,S);
+    for(let i=-11;i<=11;i++){
+      g.beginPath();g.moveTo(128+i*4,256);g.quadraticCurveTo(115+i*15,133,131+i*11,0);
+      g.lineWidth=2;g.strokeStyle='rgba(255,255,184,.28)';g.stroke()
+    }
+  });
+ cell(2,()=>leafMass(34,1.2,18,.45,f=>{const m=floor(f*34),ring=floor(f*5),a=TAU*m/7+ring*2.4,d=(94-17*ring)*(.62+.42*r());return [128+d*cos(a),130+d*sin(a)]}));
+ cell(4,()=>{
+   for(let layer=0;layer<5;layer++)for(let m=0;m<13;m++){
+    const turn=TAU*m/13+layer*2.4,dist=(108-20*layer)*(.76+.3*r());
+    for(let j=0;j<8;j++){
+     const rad=dist*j/8;
+     const x=128+rad*cos(turn),y=128+rad*sin(turn);
+     tuft(x,y,10,10,104+layer*23,26,.57)
+    }
+   }
+ });
+ const tex=new T.CanvasTexture(c);tex.flipY=false;tex.anisotropy=A.renderer.capabilities.getMaxAnisotropy();
+  return tex;
+ }

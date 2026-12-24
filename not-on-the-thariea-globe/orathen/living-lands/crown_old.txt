@@ -1,0 +1,56 @@
+ function paint(){
+  const c=document.createElement('canvas'),S=256;c.width=c.height=S*4;
+  const g=c.getContext('2d',{willReadFrequently:true}),r=A.rng(73192);
+  function mark(x,y,a,b,angle,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,a,b,angle,0,TAU);g.fill()}
+  function line(x,y,u,v,w,color){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+  function tone(l,t=1){return 'rgb('+floor(l*t)+','+floor(l)+','+floor(l*(.82+.18*r()))+')'}
+  function cell(i,fn){g.save();g.translate(i%4*S,floor(i/4)*S);g.beginPath();g.rect(0,0,S,S);g.clip();fn();g.restore()}
+  function tuft(x,y,w,h,level,num,slim=1){
+   for(let j=0;j<num;j++){
+    let a=r()*TAU,d=sqrt(r()),v=y+h*d*sin(a),u=x+w*d*cos(a);
+    let size=(.033+r()*.105)*w*(num<80?2.6:.95);
+    mark(u,v,size,size*(.29+.37*r())*slim,a+r()-.5,tone(min(254,max(54,level+62*r()-36*d-30*d*sin(a))),.82+.22*r()));
+   }
+  }
+  // Oak, blossom spray and a single veined leaf.
+  cell(1,()=>{for(let j=0;j<38;j++){let a=r()*TAU,d=83*sqrt(r());tuft(126+d*cos(a),129+d*sin(a),23+r()*20,18+r()*14,115+j*2,135)}});
+  cell(3,()=>{for(let i=0;i<70;i++){let a=r()*TAU,d=sqrt(r())*91;tuft(127+cos(a)*d,128+sin(a)*d,12+r()*25,18+r()*16,127+r()*118,102)}});
+  cell(5,()=>{
+   let gradient=g.createLinearGradient(0,0,256,0);
+   gradient.addColorStop(0,'#dbd7ac');gradient.addColorStop(.49,'#a99a80');gradient.addColorStop(.51,'#f8f6d4');gradient.addColorStop(1,'#c4c39a');
+   g.fillStyle=gradient;g.fillRect(0,0,256,256);line(128,3,128,253,4,'#fff8cd');
+   for(let j=0;j<10;j++)for(let s of [-1,1])line(128,45+j*21,128+s*127,j*21-24,1.5,'#eee7bb');
+  });
+  cell(6,()=>{g.fillStyle='#fff';g.fillRect(0,0,S,S)});
+  cell(7,()=>{
+    const grad=g.createLinearGradient(0,0,0,256);
+    grad.addColorStop(0,'#ffe8ff');grad.addColorStop(.28,'#ffd6ed');
+    grad.addColorStop(.64,'#ffa591');grad.addColorStop(.86,'#ce522e');grad.addColorStop(1,'#ffd142');
+    g.fillStyle=grad;g.fillRect(0,0,S,S);
+    for(let i=-11;i<=11;i++){
+      g.beginPath();g.moveTo(128+i*4,256);g.quadraticCurveTo(115+i*15,133,131+i*11,0);
+      g.lineWidth=2;g.strokeStyle='rgba(255,255,184,.28)';g.stroke()
+    }
+  });
+ cell(2,()=>{
+   for(let layer=0;layer<5;layer++){
+    const radius=91-layer*17;
+    for(let m=0;m<19;m++){
+     const turn=TAU*m/19+layer*2.4,dist=radius*(.67+.4*r());
+     tuft(128+dist*cos(turn),128+dist*sin(turn),26,20,109+layer*24,62)
+    }
+   }
+ });
+ cell(4,()=>{
+   for(let layer=0;layer<5;layer++)for(let m=0;m<13;m++){
+    const turn=TAU*m/13+layer*2.4,dist=(108-20*layer)*(.76+.3*r());
+    for(let j=0;j<8;j++){
+     const rad=dist*j/8;
+     const x=128+rad*cos(turn),y=128+rad*sin(turn);
+     tuft(x,y,10,10,104+layer*23,26,.57)
+    }
+   }
+ });
+ const tex=new T.CanvasTexture(c);tex.flipY=false;tex.anisotropy=A.renderer.capabilities.getMaxAnisotropy();
+  return tex;
+ }

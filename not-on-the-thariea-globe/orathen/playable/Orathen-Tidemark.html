@@ -11674,8 +11674,8 @@ function helm(THREE,A,canvas,opts){
        bx0=X;bz0=Z;nearby.length=0;
        for(const [k,e] of pages)if(Math.max(Math.abs(e.x-X),Math.abs(e.z-Z))>10)pages.delete(k);
        for(let z=Z-8;z<=Z+8;z++)for(let x=X-8;x<=X+8;x++){
-         if(x<0||z<0||x>=480||z>=320)continue;
-         const key=z*480+x;let e=pages.get(key);
+         if(x<0||z<0||x>=1440||z>=960)continue;
+         const key=z*1440+x;let e=pages.get(key);
          if(!e){
            e={x,z,data:page(x,z)};pages.set(key,e)
          }
@@ -13224,15 +13224,15 @@ void shadeBark(inout vec3 surfaceColor,inout vec3 surfaceNormal,vec3 local,float
    let total=0,missing=0;
    const pos=cellSphere.center;
    const span=rad+151,cap=agl>rad+1240?0:1;
-   if(cap)for(let j=max(0,floor((p.z-span)/100));j<=min(307,floor((p.z+span)/100));j++){
-    for(let i=max(0,floor((p.x-span)/100));i<=min(460,floor((p.x+span)/100));i++){
+   if(cap)for(let j=max(0,floor((p.z-span)/100));j<=min(921,floor((p.z+span)/100));j++){
+    for(let i=max(0,floor((p.x-span)/100));i<=min(1382,floor((p.x+span)/100));i++){
      const x=i*100+50,z=j*100+50,dx=x-p.x,dz=z-p.z;
      const r2=dx*dx+dz*dz;
      if(r2>span*span)continue;
      const y=A.baseHeight(x,z)+9,d2=r2+(p.y-y)**2;
      if(d2>span*span)continue;
      cellSphere.radius=123+(y>600?50:0);pos.set(x,y,z);
-     const id=i+j*512;
+     const id=i+j*4096;
      let b=bank.get(id);
      if(d2>240*240&&!clipping.intersectsSphere(cellSphere))continue;
      if(!b){jobs.push({i,j,id,d2});continue}
